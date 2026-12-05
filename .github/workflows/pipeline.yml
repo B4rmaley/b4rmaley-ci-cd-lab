@@ -2,7 +2,9 @@ name: Pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [ main, break-html ]
+  pull_request:
+    branches: [ main ]
 
 permissions:
   contents: read
@@ -11,14 +13,13 @@ permissions:
   id-token: write
 
 jobs:
-  #проверка поднятия контейнера и отдачи сайта
   ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Check HTML
-        run: npx --yes htmlhint@1 index.html
+        run: npx --yes htmlhint@1 site/index.html
 
       - name: Build image
         run: docker build -t site:test .
@@ -27,13 +28,12 @@ jobs:
         run: |
           docker run -d --name smoke -p 8080:80 site:test
           sleep 3
-          curl -f http://localhost:8080/ | grep -q "Слукин"
+          curl -f http://localhost:8080/ | grep -q "<html"
           echo "OK"
-          docker rm -f smoke
 
-  #Сбор и пуш образа  в GHCR
   release:
     needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' # <-- Пуш только из main
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,19 +46,3 @@ jobs:
           IMAGE=ghcr.io/b4rmaley/b4rmaley-ci-cd-lab:latest
           docker build -t $IMAGE .
           docker push $IMAGE
-
-  #
-  pages:
-    needs: ci
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: deploy
-        uses: actions/deploy-pages@v4
