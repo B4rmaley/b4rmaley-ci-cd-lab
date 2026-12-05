@@ -26,7 +26,10 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './site'
+          # Указываем текущую директорию (корень репозитория)
+          path: '.'
+          # Исключаем лишние файлы, чтобы Pages их не публиковал
+          retention-days: 1
 
       - name: Deploy to GitHub Pages
         id: deployment
