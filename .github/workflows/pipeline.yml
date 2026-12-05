@@ -31,7 +31,7 @@ jobs:
           echo "OK"
           docker rm -f smoke
 
-  #Сбор и пуш образа в GHCR
+  #Сбор и пуш образа  в GHCR
   release:
     needs: ci
     runs-on: ubuntu-latest
