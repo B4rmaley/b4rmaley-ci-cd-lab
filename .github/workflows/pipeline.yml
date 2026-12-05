@@ -18,8 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-     # - name: Check HTML
-     #   run: npx --yes htmlhint@1 site/index.html
+      - name: Check HTML
+        run: npx --yes htmlhint@1 site/index.html
 
       - name: Build image
         run: docker build -t site:test .
