@@ -43,7 +43,7 @@ jobs:
 
       - name: Build and push
         run: |
-          IMAGE=ghcr.io/${{ github.repository }}:latest
+          IMAGE=ghcr.io/b4rmaley/b4rmaley-ci-cd-lab:latest
           docker build -t $IMAGE .
           docker push $IMAGE
 
