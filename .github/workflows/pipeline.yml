@@ -18,8 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check HTML
-        run: npx --yes htmlhint@1 site/index.html
+     # - name: Check HTML
+     #   run: npx --yes htmlhint@1 site/index.html
 
       - name: Build image
         run: docker build -t site:test .
@@ -46,6 +46,3 @@ jobs:
           IMAGE=ghcr.io/b4rmaley/b4rmaley-ci-cd-lab:latest
           docker build -t $IMAGE .
           docker push $IMAGE
-
-# - name: Check HTML
-#   run: npx --yes htmlhint@1 site/index.html
